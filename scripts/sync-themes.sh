@@ -18,6 +18,10 @@
 # list), so the filter below is a prefix check, not a hardcoded exclusion
 # list that could silently drift from what the package actually ships.
 #
+# Two exceptions are included on purpose: "NHS Wales DHCW Light" and "NHS
+# Wales DHCW Dark". Keep them in step with `INCLUDED_INSTITUTION_THEMES` in
+# `src/routes/+layout.svelte`.
+#
 # Usage:
 #   ./scripts/sync-themes.sh
 
@@ -43,6 +47,8 @@ skipped=0
 for theme_file in "$source_dir"/*.css; do
     name=$(basename "$theme_file")
     case "$name" in
+        united-kingdom-national-health-service-wales-dhcw-design-system.css|united-kingdom-national-health-service-wales-dhcw-design-system-dark.css)
+            ;;
         united-kingdom-*|united-states-*)
             skipped=$((skipped + 1))
             continue
@@ -52,4 +58,4 @@ for theme_file in "$source_dir"/*.css; do
     total=$((total + 1))
 done
 
-echo "Synced $total generic themes to static/assets/themes/ (skipped $skipped institution-specific themes) from @lilydesignsystem/themes"
+echo "Synced $total themes to static/assets/themes/ (skipped $skipped institution-specific themes) from @lilydesignsystem/themes"

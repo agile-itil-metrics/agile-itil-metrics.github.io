@@ -18,8 +18,19 @@
   import { sectionPath, segment } from '#lib/segments.js';
 
   /**
+   * The institution-specific themes this site offers on purpose: "NHS Wales
+   * DHCW Light" and "NHS Wales DHCW Dark". `scripts/sync-themes.sh` copies
+   * the same two; keep both in step.
+   */
+  const INCLUDED_INSTITUTION_THEMES = [
+    'united-kingdom-national-health-service-wales-dhcw-design-system',
+    'united-kingdom-national-health-service-wales-dhcw-design-system-dark'
+  ];
+
+  /**
    * `DEFAULT_THEMES`, minus the institution-specific themes (NHS
-   * England/Scotland/Wales, UK GOV.UK GDS, US USWDS) that
+   * England/Scotland/Wales, UK GOV.UK GDS, US USWDS; but see
+   * `INCLUDED_INSTITUTION_THEMES`) that
    * `scripts/sync-themes.sh` excludes when it copies
    * `@lilydesignsystem/themes` into `static/assets/themes/` — this book is
    * not any of those institutions. Every excluded slug starts with
@@ -28,8 +39,10 @@
    * Without this, the picker would offer a theme with no stylesheet behind
    * it to load.
    */
-  const GENERIC_THEMES = DEFAULT_THEMES.filter(
-    (slug) => !slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-')
+  const SITE_THEMES = DEFAULT_THEMES.filter(
+    (slug) =>
+      INCLUDED_INSTITUTION_THEMES.includes(slug) ||
+      (!slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-'))
   );
 
   let { children } = $props();
@@ -220,7 +233,7 @@
       linkProps={{ navigate: searchNavigate }}
       searchProps={{ navigate: searchNavigate }}
       themesUrl="/assets/themes/"
-      themes={browser ? GENERIC_THEMES : []}
+      themes={browser ? SITE_THEMES : []}
       themeProps={{
         defaultValue: 'light',
         detectFromSystem: true,

@@ -1038,6 +1038,9 @@ button[class*="-picker-button"] {
 }
 button[class*="-picker-button"]:hover:not(:disabled),
 button[class*="-picker-button"][aria-expanded="true"] {
+  /* Some themes (NHS Wales DHCW Light) turn the icon white here, to suit a dark
+     fill that the background below replaces. */
+  color: var(--lily-text) !important;
   background-color: color-mix(in srgb, currentColor 16%, transparent) !important;
   border-color: currentColor !important;
 }
